@@ -1,9 +1,9 @@
 const WAYS = {
-  account: { go:'Request an account', ask:[['Business name','business','text','organization'],['Type of business','type',['Pharmacy','Clinic','Spa','Store','Other']],['Your name','name','text','name'],['Email','email','email','email']] },
+  account: { go:'Request an account', ask:[['Business name','business','text','organization'],['Type of business','type',['Spa','Pharmacy','Clinic','Store','Other']],['Your name','name','text','name'],['Email','email','email','email']] },
   contact: { go:'Send', ask:[['Your name','name','text','name'],['Email','email','email','email'],['Your question','question','area']] },
 };
 const MAIL = { url:'https://api.web3forms.com/submit', key:'' };
-const start = () => `<div class="start"><span class="crest"><span class="own"></span></span><h2>Start working with us.</h2><p>For pharmacies, clinics and stores in Canada.</p>
+const start = () => `<div class="start"><span class="crest"><span class="own"></span></span><h2>Share beauty with us.</h2><p>For pharmacies, clinics and stores in Canada.</p>
   <div class="ways">${pill('Set up an account','data-way="account" aria-expanded="false" aria-controls="sheet"')}${pill('Contact','data-way="contact" aria-expanded="false" aria-controls="sheet"','quiet')}</div>
   <div class="sheet" id="sheet"><form></form></div></div>
   <p class="rights">© ${new Date().getFullYear()} Teva K Cosmetics. All rights reserved.</p>`;
