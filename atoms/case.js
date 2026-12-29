@@ -1,4 +1,4 @@
-const NAT = { longevity:1800, tengf:1800, foam:1800, gel:1800 };
+const NAT = { longevity:1800, tengf:1800, tox:1800, tranex:1800, foam:1800, gel:1800 };
 const dlg = $('dialog'), vt = fn => document.startViewTransition && !calm ? document.startViewTransition(fn) : (fn(), { ready:Promise.resolve(), finished:Promise.resolve() });
 const name = (e, n) => { if (e) e.style.viewTransitionName = n; }, contactUp = () => $('.nav .pill');
 let from = null;

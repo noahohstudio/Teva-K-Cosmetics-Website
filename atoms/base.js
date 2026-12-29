@@ -3,6 +3,8 @@ const BRANDS = {"dermacentric":{"name":"DermaCentric","ar":1,"tone":"#01a394"}};
 const PRODUCTS = [
   {"id":"tengf","by":"dermacentric","name":"10 GF Volumizing Ampoule","cap":"Ten growth factors.","h":74,"ar":0.376,"base":[0.06,0.95],"tone":"#c3b9e2","fig":"75%","what":"more measured moisture after two weeks","src":"30 people, Korea. Supplier’s test."},
   {"id":"longevity","by":"dermacentric","name":"Longevity Volume Revitalizing Cream","cap":"The look of fullness.","h":94,"ar":0.3278,"base":[0.29,0.735],"tone":"#d3dae1","src":""},
+  {"id":"tox","by":"dermacentric","name":"Derma Tox Skin Booster Ampoule","cap":"Ten single vials.","h":70,"ar":0.4688,"base":[0.03,0.97],"tone":"#e8bfc3","src":""},
+  {"id":"tranex","by":"dermacentric","name":"Tranex Mela Zero Cream","cap":"Melts like sorbet.","h":70,"ar":0.4829,"base":[0.05,0.95],"tone":"#dcdc6a","src":""},
   {"id":"foam","by":"dermacentric","name":"Trouble Shooter Cleansing Foam","cap":"A cream that turns to foam.","h":94,"ar":0.3427,"base":[0.2,0.8],"tone":"#a5cfc4","src":""},
   {"id":"gel","by":"dermacentric","name":"Trouble Shooter Gel Cream","cap":"Cool, clear and light.","h":70,"ar":0.4987,"base":[0.06,0.94],"tone":"#9cc3d0","src":""}
 ];
