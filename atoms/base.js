@@ -8,8 +8,8 @@ const PRODUCTS = [
   {"id":"tranex","by":"dermacentric","name":"Tranex Mela Zero Cream","cap":"Melts like sorbet.","h":70,"ar":0.4829,"base":[0.05,0.95],"tone":"#dcdc6a","src":""},
   {"id":"foam","by":"dermacentric","name":"Trouble Shooter Cleansing Foam","cap":"A cream that turns to foam.","h":94,"ar":0.3427,"base":[0.2,0.8],"tone":"#a5cfc4","loop":"loop/foam.mp4","src":""},
   {"id":"gel","by":"dermacentric","name":"Trouble Shooter Gel Cream","cap":"Cool, clear and light.","h":70,"ar":0.4987,"base":[0.06,0.94],"tone":"#9cc3d0","loop":"loop/gel.mp4","src":""},
+  {"id":"peptide","by":"dermacentric","name":"Derma Peptide Anti-Wrinkle Cream","cap":"Hydrates and conditions.","h":50,"ar":0.9589,"base":[0.25,0.75],"tone":"#c9bfd4","src":""},
   {"id":"eye","by":"dermacentric","name":"Derma Luminous Lifting Eye Cream","cap":"Where it shows first.","tone":"#cfab9b","src":"","wordsOnly":true},
-  {"id":"peptide","by":"dermacentric","name":"Derma Peptide Anti-Wrinkle Cream","cap":"Hydrates and conditions.","tone":"#dfdedb","src":"","wordsOnly":true},
   {"id":"vita","by":"dermacentric","name":"14 Day Vita Brightening Ampoule","cap":"For skin that looks dull.","tone":"#dfdedb","src":"","wordsOnly":true}
 ];
 const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
