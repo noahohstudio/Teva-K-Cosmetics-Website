@@ -19,7 +19,7 @@ async function pillEase(b, right) {
   const soft = 'cubic-bezier(.45,0,.25,1)', w = b.offsetWidth - b.offsetHeight, part = `inset(0px 0px 0px ${w * .55}px round ${b.offsetHeight / 2}px)`;
   const as = [...[...b.querySelectorAll('.t')].map(t => t.animate([{ opacity:1 }, { opacity:0 }], { duration:620, easing:'ease-in-out', fill:'forwards' })),
     b.animate([{ clipPath:pillWhole(b) }, { clipPath:part }], { duration:1300, delay:120, easing:soft, fill:'forwards' }),
-    b.animate([{ opacity:1, filter:'blur(0)' }, { opacity:0, filter:'blur(2px)' }], { duration:1000, delay:320, easing:'ease-in-out', fill:'forwards' })];
+    b.animate(mouse ? [{ opacity:1, filter:'blur(0)' }, { opacity:0, filter:'blur(2px)' }] : [{ opacity:1 }, { opacity:0 }], { duration:1000, delay:320, easing:'ease-in-out', fill:'forwards' })];
   await Promise.all(as.map(a => a.finished)); b.style.visibility = 'hidden'; as.forEach(a => a.cancel());
 }
 function presence(b, right, moves = { in:pillIn, out:pillOut }, here = false) {

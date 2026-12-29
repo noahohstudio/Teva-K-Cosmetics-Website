@@ -14,6 +14,7 @@ const PRODUCTS = [
 ];
 const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mouse = matchMedia('(hover:hover) and (pointer:fine)').matches;
 const clamp = (v,a=0,b=1) => Math.min(b,Math.max(a,v));
 const ease = t => t<.5 ? 8*t*t*t*t : 1-Math.pow(-2*t+2,4)/2;
 const mark = `<a class="mark" href="./"><img src="brand/logo.svg" alt="Teva K Cosmetics"></a>`;

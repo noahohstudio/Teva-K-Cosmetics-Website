@@ -37,11 +37,11 @@ const markAt = {
       const p = kind === 'pour' ? 1 - (1 - t) ** 2.1 : 1 - Math.exp(-6.2 * t) * (Math.cos(4.6 * t) + 6.2 / 4.6 * Math.sin(4.6 * t));
       markDraw(b, j, kind, p, tide, wobble * .13 * Math.exp(-3.6 * t) * (1 - t) * soft(t / .08), 11 * t); }); },
   out(svg, u, { kind, wobble } = MARK) { const e = x => x < .5 ? 2 * x * x : 1 - 2 * (1 - x) ** 2;
-    svg.style.filter = `blur(${(svg.clientHeight * MARK_BLUR * soft((u - .15) / .8)).toFixed(2)}px)`;
-    svg.pebbles.forEach((b, j) => { const t = Math.min(1, Math.max(0, (u - (2 - j) * .05) / .9)); b.el.style.opacity = 1 - soft((t - .1) / .85);
+    if (mouse) svg.style.filter = `blur(${(svg.clientHeight * MARK_BLUR * soft((u - .15) / .8)).toFixed(2)}px)`;
+    svg.pebbles.forEach((b, j) => { const t = Math.min(1, Math.max(0, (u - (2 - j) * .05) / .9)); b.el.setAttribute('fill-opacity', 1 - soft((t - .1) / .85));
       markDraw(b, j, kind, 1 - e(t) * (1 - MARK_LEAST), 1 - e(u) * .45, wobble * .06 * Math.sin(Math.PI * t), 4 * t); }); },
 };
-const markRest = svg => { svg.style.filter = ''; svg.pebbles.forEach(b => { b.el.setAttribute('d', b.d); b.el.style.opacity = ''; }); };
+const markRest = svg => { svg.style.filter = ''; svg.pebbles.forEach(b => { b.el.setAttribute('d', b.d); b.el.removeAttribute('fill-opacity'); }); };
 const markPlay = (ms, draw) => new Promise(done => { let t0; requestAnimationFrame(function f(t) { t0 ??= t; const u = (t - t0) / ms; if (u >= 1) return done(); draw(u); requestAnimationFrame(f); }); });
 const markMoves = {
   async in(holder, _right, _wait, rate = 1) { const svg = holder.querySelector('svg');
