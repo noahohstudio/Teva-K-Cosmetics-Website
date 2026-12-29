@@ -1,7 +1,7 @@
 const STATEMENT = "Korean skincare for Canadian counters.";
 const BRANDS = {"dermacentric":{"name":"DermaCentric","ar":1,"tone":"#01a394"}};
 const PRODUCTS = [
-  {"id":"spicule","by":"dermacentric","name":"Ultimate Rejuvenation Spicule Ampoule","cap":"Polish, every third day.","h":94,"ar":0.2318,"base":[0.02,0.97],"tone":"#dfdedb","fig":"24%","what":"less measured pore area after one use","src":"24 people, Korea, 2024. Recalculated from the supplier’s readings."},
+  {"id":"spicule","by":"dermacentric","name":"Ultimate Rejuvenation Spicule Ampoule","cap":"Polish, every third day.","h":94,"ar":0.2318,"base":[0.02,0.97],"tone":"#dfdedb","loop":"loop/spicule.mp4","fig":"24%","what":"less measured pore area after one use","src":"24 people, Korea, 2024. Recalculated from the supplier’s readings."},
   {"id":"tengf","by":"dermacentric","name":"10 GF Volumizing Ampoule","cap":"Ten growth factors.","h":74,"ar":0.376,"base":[0.06,0.95],"tone":"#c3b9e2","loop":"loop/tengf.mp4","fig":"75%","what":"more measured moisture after two weeks","src":"30 people, Korea. Supplier’s test."},
   {"id":"longevity","by":"dermacentric","name":"Longevity Volume Revitalizing Cream","cap":"The look of fullness.","h":94,"ar":0.3278,"base":[0.29,0.735],"tone":"#d3dae1","loop":"loop/longevity.mp4","src":""},
   {"id":"tox","by":"dermacentric","name":"Derma Tox Skin Booster Ampoule","cap":"Ten single vials.","h":70,"ar":0.4688,"base":[0.03,0.97],"tone":"#e8bfc3","loop":"loop/tox.mp4","src":""},
