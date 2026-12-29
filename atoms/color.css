@@ -1,0 +1,7 @@
+:root,[data-color=pack]{--paper:#fff;--ink:#000;--ash:#666;--mist:#ededed;--blue:#000;--pic:none}
+[data-color=blue]{--paper:#fff;--ink:#000;--ash:#666;--mist:#ededed;--blue:#000fff;--pic:grayscale(1) contrast(1.06)}
+[data-color=porcelain]{--paper:#e9efee;--ink:#10181d;--ash:#52616a;--mist:#dbe4e3;--blue:#1c3d9c;--pic:none}
+::selection{background:#e2cfc6;color:#000}
+:is(h1,h2,.ti,.big)::selection,:is(h1,h2,.ti,.big) *::selection{background:#c3b9e2;color:#000}
+:is(.cap,.start>p,.ideas p,dd,h3)::selection{background:#e8bfc3;color:#000}
+.box,.hero,.vials{-webkit-user-select:none;user-select:none}img::selection{background:#0000}

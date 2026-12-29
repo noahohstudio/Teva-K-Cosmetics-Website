@@ -1,0 +1,8 @@
+:root{--page:1440px;--gap:var(--gut);
+  --edge:max(var(--gut),calc((100% - var(--page))/2 + var(--gut)))}
+.cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding-inline:var(--edge)}
+.cols>*{grid-column:1/-1}.cols>.mid8{grid-column:3/-3}
+@media(max-width:800px){:root{--gap:12px}.cols{grid-template-columns:repeat(4,minmax(0,1fr))}.cols>.mid8{grid-column:1/-1}}
+.gridlines{position:fixed;inset:0;width:100%;height:100%;margin:0;border:0;padding-block:0;background:none;pointer-events:none;overflow:hidden}
+.gridlines:not(:popover-open){display:none}.gridlines i{grid-column:auto;background:#c3b9e2;opacity:.2}
+@media(max-width:800px){.gridlines i:nth-child(n+5){display:none}}

@@ -1,0 +1,10 @@
+@import url("https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css");
+@font-face{font-family:"SUIT marks";src:url("https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtqUYLknw.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+2D,U+2011,U+3A,U+3B}
+:root{--title:"SUIT marks","SUIT Variable","Apple SD Gothic Neo",sans-serif;--body:var(--title);
+  --tw:200;--bw:350;
+  --track:-.055em;--fine:-.02em;
+  --lead:1.08;
+  --display:clamp(34px,4.6vw,76px);
+  --line:clamp(24px,2.2vw,36px);
+  --text:16px;
+  --small:14px}

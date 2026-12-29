@@ -1,0 +1,53 @@
+<!doctype html><html lang="en" data-color="pack"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teva K Cosmetics</title><meta name="description" content="Korean skincare for pharmacies, clinics and stores in Canada."><link rel="icon" href="brand/logo.svg"><script>if(!document.hidden){document.documentElement.classList.add("intro");setTimeout(()=>document.documentElement.classList.remove("intro"),5400)}</script><link rel="stylesheet" href="atoms/type.css"><link rel="stylesheet" href="atoms/color.css"><link rel="stylesheet" href="atoms/base.css"><link rel="stylesheet" href="atoms/grid.css"><link rel="stylesheet" href="atoms/pill.css"><link rel="stylesheet" href="atoms/bento.css"><link rel="stylesheet" href="atoms/start.css"><link rel="stylesheet" href="atoms/case.css"><link rel="stylesheet" href="atoms/inside.css">
+<style>
+.open{min-height:74vh;align-content:center;justify-items:center;row-gap:34px;padding-block:120px 64px;text-align:center}
+.open h1{font-size:var(--display);max-width:12em}
+.acts{display:flex;gap:6px}
+@keyframes in{to{opacity:1}}
+.intro .lift{transform:translateY(12vh);animation:lift 1500ms var(--ease) 1900ms forwards}
+@keyframes lift{to{transform:none}}
+.intro .late{opacity:0;animation:in 1500ms var(--ease) 3800ms forwards}
+.nav{padding:14px var(--edge)}
+.nav .name{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;line-height:20px}
+.nav .name::before{content:"";position:absolute;inset:-13px -30px;z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);--soft:linear-gradient(90deg,#0000,#000 26px,#000 calc(100% - 26px),#0000),linear-gradient(#0000,#000 11px,#000 calc(100% - 11px),#0000);-webkit-mask:var(--soft);-webkit-mask-composite:source-in;mask:var(--soft);mask-composite:intersect}
+@media(max-width:374px){.nav .name{left:calc(50% - 28px)}}
+.intro .nav .name{opacity:0;animation:in 1500ms var(--ease) 3000ms forwards}
+.end{--rest:calc(clamp(200px,30vh,300px) + var(--display)*1.08 + 132px);min-height:100vh;min-height:100svh;padding:max(110px,calc(50vh - var(--rest)/2)) var(--edge);overflow-anchor:none}
+::view-transition-group(*){animation-duration:1100ms;animation-timing-function:cubic-bezier(.62,.02,.12,1)}
+</style></head><body>
+<header class="nav"></header>
+<main>
+  <section class="open cols"><h1 class="lift mid8"></h1><div class="acts"></div></section>
+  <div class="late"><section class="bento cols" aria-label="Products"></section><section class="end" id="write"></section></div>
+</main><dialog></dialog>
+<script src="atoms/base.js"></script><script src="atoms/appear.js"></script><script src="atoms/pill.js"></script><script src="atoms/mark.js"></script><script src="atoms/bento.js"></script><script src="atoms/start.js"></script><script src="atoms/facts.js"></script><script src="atoms/inside.js"></script><script src="atoms/case.js"></script><script>const Q=new URLSearchParams(location.search),how=Q.get('appear')||'settle',first=Q.get('champion')||CHAMPION,intro=document.documentElement.classList.contains('intro')&&!calm;
+$('.nav').innerHTML=mark+'<p class="name">Teva K Cosmetics</p>'+pill('Contact','data-contact');
+$('.acts').innerHTML=pill('Contact','data-contact')+pill('Products','data-products','quiet');
+$('.open h1').textContent=STATEMENT;if(intro)appear($('.open h1'),how);
+bento($('.bento'),first);
+$('.end').innerHTML=start();if(!calm)arrive($('.start h2'),how,AFTER());
+const corner=presence($('.nav .pill'),true,{in:pillIn,out:pillEase}),here=$$('.acts .pill').map((b,i)=>presence(b,i===0));
+const LANDED=2700;
+let land=null,form=false,opened=!intro;
+const settle=()=>{if(land===null||!opened)return;here.forEach((w,i)=>w(land,i*BEAT));corner(!land&&!form)};
+new IntersectionObserver(e=>{land=e.at(-1).isIntersecting;settle()},{rootMargin:'-64px 0px 0px 0px'}).observe($('.acts'));
+const seen=new Map(),foot=new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.isIntersecting));form=[...seen.values()].some(Boolean);settle()},{rootMargin:'0px 0px -12% 0px'});[$('.ways'),$('.sheet')].forEach(e=>foot.observe(e));
+new IntersectionObserver(e=>{if(!e.at(-1).isIntersecting)shutWay()}).observe($('.sheet'));addEventListener('pageshow',e=>e.persisted&&shutWay());
+const words=intro?Promise.all([new Promise(r=>setTimeout(r,3000)),document.fonts.ready]):Promise.resolve();words.then(()=>{opened=true;settle()});
+MARK.kind=Q.get('mark')||MARK.kind;MARK.ms=+Q.get('len')||MARK.ms;MARK.wobble=+(Q.get('wob')??MARK.wobble);
+$('.nav .mark').style.visibility='hidden';
+Promise.all([markInto($('.nav .mark'),'Teva K Cosmetics'),markInto($('.own')),words]).then(()=>{
+  const small=presence($('.nav .mark'),false,markMoves),large=presence($('.own'),false,{in:markMoves.in,out:e=>{e.style.visibility='hidden'}});let foot=false;
+  const place=()=>{const c=$('.crest').getBoundingClientRect(),shown=(Math.min(c.bottom,innerHeight)-Math.max(c.top,64))/c.height;if(shown>=.49||c.top<=64)foot=true;else if(c.top>=innerHeight-1)foot=false;large(foot);small(!foot)},io=new IntersectionObserver(place,{threshold:[0,.5],rootMargin:'-64px 0px 0px 0px'});
+  ['.end','.crest','.ways','.sheet'].forEach(q=>io.observe($(q)))}).catch(()=>{$('.nav .mark').style.visibility='';$('.own').innerHTML='<img src="brand/logo.svg" alt="" style="height:100%;width:auto;filter:none">'});
+$('[data-products]').onclick=()=>glide($('.bento').offsetTop-64,1300);
+let moving=false;async function contact(){if(moving)return;moving=true;const m=$('main'),nav=$('.nav'),inside=dlg.open,t=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
+  const fade=(e,a,b)=>e.animate([{opacity:a},{opacity:b}],{duration:calm?1:600,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'});
+  if(inside)dlg.inert=true;const a=(inside?[...dlg.children]:[m]).map(e=>fade(e,1,0));await Promise.all(a.map(x=>x.finished));
+  const b=fade(m,0,1);b.pause();if(inside)nav.style.opacity=0;shutWay();scrollTo(0,document.documentElement.scrollHeight);
+  if(inside){dlg.close();dlg.innerHTML='';dlg.inert=false}
+  $('.ways .pill').focus({preventScroll:true,focusVisible:false});b.play();await Promise.all([b.finished,t(LANDED)]);
+  [...a,b].forEach(x=>x.cancel());nav.style.opacity='';const w=$('.ways').getBoundingClientRect();if(way===null&&w.top<innerHeight&&w.bottom>0)openWay('account');moving=false}
+$$('.pill[data-contact]').forEach(b=>b.onclick=contact);$$('[data-way]').forEach(b=>b.onclick=()=>openWay(b.dataset.way));
+$$('.tile[data-i]').forEach(b=>b.onclick=()=>openCase(+b.dataset.i,b));
+</script></body></html>

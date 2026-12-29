@@ -1,0 +1,29 @@
+@property --g{syntax:"<number>";inherits:true;initial-value:0}
+@property --turn{syntax:"<angle>";inherits:true;initial-value:0deg}
+@property --face{syntax:"<color>";inherits:true;initial-value:#000}
+@property --lit{syntax:"<color>";inherits:true;initial-value:#000}
+@property --rim{syntax:"<color>";inherits:true;initial-value:#0000}
+@property --low{syntax:"<color>";inherits:true;initial-value:#0000}
+@property --sheen{syntax:"<color>";inherits:true;initial-value:#0000}
+@property --mid{syntax:"<color>";inherits:true;initial-value:#0000}
+@property --most{syntax:"<number>";inherits:true;initial-value:1}
+.pill{--g:0;--turn:0deg;--face:var(--ink);--lit:var(--ink);--rim:#ffffffa6;--low:#ffffff40;--sheen:#ffffff4d;--most:.85;--mid:#0000;position:relative;display:inline-block;border-radius:999px;padding:11px 20px 12px;font-size:var(--text);line-height:20px;white-space:nowrap;color:var(--paper);cursor:pointer;
+  animation:drift 10s linear infinite paused;--fade:800ms cubic-bezier(.45,.05,.55,.95);transition:--g var(--glow,1200ms) cubic-bezier(.33,0,.2,1),--face var(--fade),--lit var(--fade),--rim var(--fade),--low var(--fade),--sheen var(--fade),--mid var(--fade),--most var(--fade),color 130ms linear 335ms}
+.pill::before,.pill::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.pill::before{background:color-mix(in srgb,var(--lit) calc(var(--g)*100%),var(--face))}
+.pill::after{opacity:calc(var(--g)*var(--most));box-shadow:inset 0 1px 1px var(--rim),inset 0 -1px 1px var(--low),inset 0 0 0 .5px var(--low);
+  --b:calc(var(--turn) + 120deg);--c:calc(var(--turn) + 240deg);--wide:72% 125%;
+  background:radial-gradient(64% 46% at 50% 0,var(--sheen),#fff0),
+    radial-gradient(var(--wide) at calc(50% + 46%*cos(var(--turn))) calc(50% + 52%*sin(var(--turn))),#c3b9e2,#c3b9e2b0 32%,#c3b9e240 66%,#c3b9e200),
+    radial-gradient(var(--wide) at calc(50% + 46%*cos(var(--b))) calc(50% + 52%*sin(var(--b))),#e8bfc3,#e8bfc3b0 32%,#e8bfc340 66%,#e8bfc300),
+    radial-gradient(var(--wide) at calc(50% + 46%*cos(var(--c))) calc(50% + 52%*sin(var(--c))),#cfab9b,#cfab9bb0 32%,#cfab9b40 66%,#cfab9b00);
+  --fall:#000,#000000b0 10%,#00000052 24%,#0000001c 38%,var(--mid) 50%;
+  mask:linear-gradient(var(--fall)),linear-gradient(0deg,var(--fall)),linear-gradient(90deg,#000,#0009 5px,#0003 16px,#0000 28px),linear-gradient(-90deg,#000,#0009 5px,#0003 16px,#0000 28px)}
+@keyframes drift{to{--turn:360deg}}
+.pill.quiet{--face:var(--mist);--lit:#fbfafb;--rim:#fff;--low:#fffc;--sheen:#fffffff2;--most:.72;--mid:#0000001f;color:var(--ink)}
+.pill .t{position:relative;z-index:1;display:inline-block}
+.pill:is(:focus-visible,:active){--g:1;animation-play-state:running}
+@media(hover:hover){.pill:hover{--g:1;--glow:800ms;animation-play-state:running}}
+@media(prefers-reduced-motion:reduce){.pill{animation:none}}
+.nav .pill,.acts .pill{visibility:hidden}
+.nav{pointer-events:none;align-items:center}.nav>*{pointer-events:auto}
