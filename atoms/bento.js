@@ -1,6 +1,6 @@
 const CHAMPION = 'longevity';
-const shade = (p, at = 'img/bare/') => `<span class="cast"><i style="-webkit-mask-image:url(${at}${p.id}.png),linear-gradient(#0000 22%,#0006 62%,#000);mask-image:url(${at}${p.id}.png),linear-gradient(#0000 22%,#0006 62%,#000)"></i></span><span class="touch" style="left:${p.base[0] * 100}%;right:${(1 - p.base[1]) * 100}%"></span>`;
-const bare = (p, at = 'img/bare/') => `<span class="stand" style="--h:${p.h};--ar:${p.ar}">${shade(p, at)}<img src="${at}${p.id}.png" alt=""></span>`;
+const shade = (p, at = 'img/still/') => `<span class="cast"><i style="-webkit-mask-image:url(${at}${p.id}.webp),linear-gradient(#0000 22%,#0006 62%,#000);mask-image:url(${at}${p.id}.webp),linear-gradient(#0000 22%,#0006 62%,#000)"></i></span><span class="touch" style="left:${p.base[0] * 100}%;right:${(1 - p.base[1]) * 100}%"></span>`;
+const bare = (p, at = 'img/still/') => `<span class="stand" style="--h:${p.h};--ar:${p.ar}">${shade(p, at)}<img src="${at}${p.id}.webp" alt=""></span>`;
 const whole = s => s.replace(/-/g, '\u2011');
 const under = (title, cap) => `<span class="ti">${whole(title)}</span><span class="cap">${cap}</span>`;
 function rows(list) { const out = []; let a = [...list]; while (a.length) out.push(a.splice(0, a.length === 4 || a.length === 2 ? 2 : 3)); return out; }
@@ -13,10 +13,11 @@ function bento(el, first = CHAMPION) {
   $$('.tile[data-i]', el).forEach(t => loops(t, PRODUCTS[t.dataset.i]));
 }
 function loops(t, p) {
-  if (!p.loop || calm) return; let v = null, back;
+  if (!p.loop || calm || !matchMedia('(hover:hover) and (pointer:fine)').matches) return; let v = null, back;
   const go = on => { clearTimeout(back);
     if (on && !v) { v = document.createElement('video'); Object.assign(v, { src:p.loop, muted:true, loop:true, playsInline:true }); $('.box', t).append(v); }
     if (on) v.play().then(() => v.classList.add('on')).catch(() => {}); else if (v) { v.classList.remove('on'); back = setTimeout(() => { v.pause(); v.currentTime = 0; }, 520); } };
   t.addEventListener('pointerenter', e => e.pointerType === 'mouse' && go(true)); t.addEventListener('pointerleave', () => go(false));
+  t.addEventListener('click', () => setTimeout(go, 600, false));
   t.addEventListener('focus', () => t.matches(':focus-visible') && go(true)); t.addEventListener('blur', () => go(false));
 }

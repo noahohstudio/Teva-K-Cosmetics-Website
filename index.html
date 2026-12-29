@@ -14,7 +14,6 @@
 .nav .name::before{content:"";position:absolute;inset:-3px -5px;z-index:-1;pointer-events:none;opacity:0;transition:opacity 800ms var(--ease);-webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px);--soft:linear-gradient(90deg,#0000,#000 9px,#000 calc(100% - 9px),#0000),linear-gradient(#0000,#000 7px,#000 calc(100% - 7px),#0000);-webkit-mask:var(--soft);-webkit-mask-composite:source-in;mask:var(--soft);mask-composite:intersect}
 .nav .name.on::before{opacity:1}
 .end{--rest:calc(clamp(200px,30vh,300px) + var(--display)*1.08 + 132px);min-height:100vh;min-height:100svh;padding:max(110px,calc(50vh - var(--rest)/2)) var(--edge);overflow-anchor:none}
-::view-transition-group(*){animation-duration:1100ms;animation-timing-function:cubic-bezier(.62,.02,.12,1)}
 </style></head><body>
 <header class="nav"></header>
 <main>

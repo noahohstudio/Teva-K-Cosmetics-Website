@@ -1,5 +1,5 @@
-:root{--page:1440px;--gap:var(--gut);
-  --edge:max(var(--gut),calc((100% - var(--page))/2 + var(--gut)))}
+:root{--page:1440px;--gap:var(--gut);--side:clamp(22px,3.4vw,56px);
+  --edge:max(var(--side),calc((100% - var(--page))/2 + var(--side)))}
 .cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding-inline:var(--edge)}
 .cols>*{grid-column:1/-1}.cols>.mid8{grid-column:3/-3}
 @media(max-width:800px){:root{--gap:12px}.cols{grid-template-columns:repeat(4,minmax(0,1fr))}.cols>.mid8{grid-column:1/-1}}

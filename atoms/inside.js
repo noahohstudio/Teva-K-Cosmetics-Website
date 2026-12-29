@@ -9,7 +9,7 @@ function inside(p, f) {
   const side = (l, k, o) => `<div class="side ${k}">${l.map((b, i) => `<button type="button" class="it" style="--i:${i * 2 + o}"><span class="nm">${b.name}${b.n == null ? '' : `<small>${said(b.n)}</small>`}</span></button>`).join('')}</div>`;
   return `<section class="inside cols" aria-label="Main ingredients"><div class="head mid8"><h3>What’s inside</h3><div class="tell" aria-live="polite"></div></div>
     <div class="around mid8" style="--ar:${p.ar}"><svg aria-hidden="true">${bs.map((b, i) => `<path pathLength="1" stroke="${b.c}" style="--i:${i < half ? i * 2 : (i - half) * 2 + 1}"/>`).join('')}</svg>
-    ${side(bs.slice(0, half), 'l', 0)}<div class="mid"><img src="img/bare/${p.id}.png" alt=""></div>${side(bs.slice(half), 'r', 1)}</div></section>`;
+    ${side(bs.slice(0, half), 'l', 0)}<div class="mid"><img src="img/still/${p.id}.webp" alt=""></div>${side(bs.slice(half), 'r', 1)}</div></section>`;
 }
 function wake(el, p, f) {
   const bs = parts(f), its = $$('.it', el), paths = $$('path', el), tell = $('.tell', el), around = $('.around', el), mid = $('.mid', el);

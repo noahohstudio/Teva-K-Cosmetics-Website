@@ -1,4 +1,4 @@
-const NAT = { longevity:900, tengf:734, foam:520, gel:420 };
+const NAT = { longevity:1800, tengf:734, foam:1800, gel:1800 };
 const dlg = $('dialog'), vt = fn => document.startViewTransition && !calm ? document.startViewTransition(fn) : (fn(), { ready:Promise.resolve(), finished:Promise.resolve() });
 const name = (e, n) => { if (e) e.style.viewTransitionName = n; }, contactUp = () => $('.nav .pill');
 let from = null;
@@ -7,33 +7,32 @@ const byline = (b, key) => `<div class="by" style="--tone:${b.tone};--ar:${b.ar.
 const wordsHTML = (p, f) => `${pill('Close', 'data-shut', 'quiet shut')}
   <div class="first cols alone"><div class="words"><h2>${whole(p.name)}</h2>${byline(BRANDS[p.by], p.by)}<p>${f.does} ${f.more} ${f.size}.</p><p>${f.use.join(' ')} ${f.care}</p>${pill('Contact', 'data-ask')}</div></div>`;
 const caseHTML = (p, f) => p.wordsOnly ? wordsHTML(p, f) : `${pill('Close', 'data-shut', 'quiet shut')}
-  <div class="first cols"><div class="hero" style="--h:${p.h};--ar:${p.ar};--n:${Math.round(NAT[p.id] * 1.05)}px">${shade(p)}<img src="img/bare/${p.id}.png" alt="${p.name}"></div>
+  <div class="first cols"><div class="hero" style="--h:${p.h};--ar:${p.ar};--n:${Math.round(NAT[p.id] * 1.05)}px">${shade(p)}<img src="img/still/${p.id}.webp" alt="${p.name}"></div>
     <div class="words"><h2>${whole(p.name)}</h2>${byline(BRANDS[p.by], p.by)}<p>${f.does} ${f.more} ${f.size}.</p><p>${f.use.join(' ')} ${f.care}</p>${pill('Contact', 'data-ask')}</div></div>
   ${inside(p, f)}
   <button type="button" class="all" aria-expanded="false" aria-controls="list">Read more</button>
   <section class="list" id="list" aria-label="Ingredients in words"><div><div class="in cols"><div class="half"><h3 data-c="0">The main ones</h3><dl>${f.rows.map((r, k) => r.map(([n, w, a]) => `<dt data-c="${k + 1}">${n}</dt><dd data-c="${k + 1}">${a == null ? '' : said(a) + '. '}${w}</dd>`).join('')).join('')}</dl></div>
     <div class="half"><h3 data-c="0">Everything in it</h3><p>${chunks(LISTS[p.id] + '.', f.rows.length + 1)}</p></div></div></div></section>
-  <section class="ideas cols">${f.ideas.map(([t, d, v]) => `<div class="mid8">${v ? `<div class="vials" aria-hidden="true">${v.map(x => `<img src="img/bare/${p.id}.png" alt="" class="${x ? '' : 'off'}">`).join('')}</div>` : ''}<h3>${t}</h3><p>${d}</p></div>`).join('')}
+  <section class="ideas cols">${f.ideas.map(([t, d, v]) => `<div class="mid8">${v ? `<div class="vials" aria-hidden="true">${v.map(x => `<img src="img/still/${p.id}.webp" alt="" class="${x ? '' : 'off'}">`).join('')}</div>` : ''}<h3>${t}</h3><p>${d}</p></div>`).join('')}
     ${/Recalc|test\./.test(p.src) ? `<div class="mid8"><h3>${p.fig} ${p.what}.</h3><p>${p.src}</p></div>` : ''}</section>
   <section class="last"><p>Want it on your shelf?</p>${pill('Contact', 'data-ask')}</section>`;
 function openCase(i, el) {
   const p = PRODUCTS[i], f = FACTS[p.id];
   const top = contactUp(), was = !calm && still(top) && looks(top); let turn; if (was) name(top, 'corner');
-  from = $('.stand', el) || el; if (!p.wordsOnly) from.style.viewTransitionName = 'pic';
-  const t = vt(() => { from.style.viewTransitionName = ''; dlg.innerHTML = caseHTML(p, f); dlg.className = calm ? '' : 'fresh'; dlg.showModal(); dlg.scrollTop = 0; dlg.focus();
+  from = el;
+  const t = vt(() => { dlg.innerHTML = caseHTML(p, f); dlg.className = calm ? '' : 'fresh'; dlg.showModal(); dlg.scrollTop = 0; dlg.focus();
     if (was) { const x = $('.shut'); x.classList.add('turns'); name(top, ''); name(x, 'corner'); turn = become(x, was); }
-    if (!p.wordsOnly) { $('.hero').style.viewTransitionName = 'pic'; wake($('.inside'), p, f); more(); }
+    if (!p.wordsOnly) { wake($('.inside'), p, f); more(); }
     $('[data-shut]').onclick = () => shut(); $$('[data-ask]').forEach(b => b.onclick = contact); });
   t.ready.catch(() => {}).then(() => turn?.());
-  t.finished.then(() => { name($('.shut'), ''); const h = $('.hero'); if (h) h.style.viewTransitionName = ''; });
+  t.finished.then(() => name($('.shut'), ''));
   if (!calm) setTimeout(() => { const h = $('.words h2'); if (h) appear(h, how); }, 450);
 }
 function shut() {
-  const h = $('.hero'), r = h?.getBoundingClientRect(), seen = r && r.bottom > 60 && r.top < innerHeight - 60; if (seen) h.style.viewTransitionName = 'pic';
   const x = $('.shut'), top = contactUp(), was = !calm && still(x) && still(top) && looks(x); let turn; if (was) name(x, 'corner');
-  const t = vt(() => { dlg.close(); dlg.innerHTML = ''; if (was) { name(top, 'corner'); turn = become(top, was); } if (seen) from.style.viewTransitionName = 'pic'; });
+  const t = vt(() => { dlg.close(); dlg.innerHTML = ''; if (was) { name(top, 'corner'); turn = become(top, was); } });
   t.ready.catch(() => {}).then(() => turn?.());
-  return t.finished.then(() => { name(top, ''); from.style.viewTransitionName = ''; from.closest('button')?.focus({ preventScroll:true, focusVisible:false }); });
+  return t.finished.then(() => { name(top, ''); from.focus({ preventScroll:true, focusVisible:false }); });
 }
 dlg.tabIndex = -1; dlg.style.outline = 'none';
 dlg.addEventListener('cancel', e => { e.preventDefault(); if (!dlg.inert) shut(); });
