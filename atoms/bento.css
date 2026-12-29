@@ -22,7 +22,7 @@
 .cast i{position:absolute;inset:0;background:#000;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-composite:source-in;mask-composite:intersect;transform-origin:50% 100%;transform:matrix(1,0,calc(var(--len)*-1),var(--rise),0,0)}
 .touch{bottom:calc(var(--b)*-.35);height:calc(var(--b)*1);background:radial-gradient(closest-side,#000,#0000);opacity:.42;filter:blur(calc(var(--b)*.18));transform:translateX(2%)}
 .move{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.box video{position:absolute;top:0;left:50%;height:100%;width:auto;max-width:none;transform:translateX(-50%);opacity:0;transition:opacity 500ms var(--ease);--soft:#0000,#000 9%,#000 91%,#0000;mask:linear-gradient(90deg,var(--soft)),linear-gradient(#0000,#000 2.5%,#000 97.5%,#0000);mask-composite:intersect}.box video.on{opacity:1}
+.box video{position:absolute;top:0;left:50%;height:100%;width:auto;max-width:none;transform:translateX(-50%);opacity:0;transition:opacity 500ms var(--ease)}.box video.on{opacity:1}
 .box:has(video.on) .stand{opacity:0;transition:opacity 0s 500ms}
 .mark svg{display:block;height:36px;width:auto}
 .tile:focus-visible{outline:none}.tile:focus-visible .box{outline:2px solid var(--ink);outline-offset:-4px}

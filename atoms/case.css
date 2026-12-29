@@ -28,6 +28,8 @@ dialog::backdrop{background:none}
 @keyframes gone{to{opacity:0}}
 .fresh .words>:not(h2){opacity:0;animation:in 1000ms var(--ease) 760ms forwards}.fresh .shut:not(.turns){opacity:0;animation:in 700ms var(--ease) 700ms forwards}
 ::view-transition-group(corner){animation:none;z-index:9}::view-transition-old(corner){display:none}::view-transition-new(corner){animation:none}
+.cols>.film{grid-column:1/-1;margin:0 calc(var(--edge)*-1);aspect-ratio:auto;height:100vh;height:100svh}.film video{min-width:100%;object-fit:cover}
+.fresh .film+.words:not(.come)>*{opacity:0;animation:none}.fresh .film+.words.come>:not(h2){animation-delay:260ms}
 @media(max-width:800px){
   .first{display:block}.first.alone{display:grid}.alone.cols>.words{grid-column:1/-1;padding:84px 0 64px}.hero{margin:76px auto 0;height:min(46vh,var(--n))}
   .cols>.words{padding:34px 0 0}.by{margin-top:16px}.words p{margin-top:18px}

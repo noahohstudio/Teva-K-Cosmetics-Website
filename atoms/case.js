@@ -1,4 +1,4 @@
-const NAT = { longevity:1800, tengf:1800, tox:1800, tranex:1800, foam:1800, gel:1800 };
+const NAT = { longevity:1800, tengf:1800, tox:1800, spicule:1800, tranex:1800, foam:1800, gel:1800 };
 const dlg = $('dialog'), vt = fn => document.startViewTransition && !calm ? document.startViewTransition(fn) : (fn(), { ready:Promise.resolve(), finished:Promise.resolve() });
 const name = (e, n) => { if (e) e.style.viewTransitionName = n; }, contactUp = () => $('.nav .pill');
 let from = null;
@@ -6,8 +6,15 @@ const chunks = (t, n) => { const a = t.split(', '), k = Math.ceil(a.length / n);
 const byline = (b, key) => `<div class="by" style="--tone:${b.tone};--ar:${b.ar.toFixed(3)};--logo:url(../brand/${key}.svg)"><i></i>${b.name}</div>`;
 const wordsHTML = (p, f) => `${pill('Close', 'data-shut', 'quiet shut')}
   <div class="first cols alone"><div class="words"><h2>${whole(p.name)}</h2>${byline(BRANDS[p.by], p.by)}<p>${f.does} ${f.more} ${f.size}.</p><p>${f.use.join(' ')} ${f.care}</p>${pill('Contact', 'data-ask')}</div></div>`;
+const filmed = p => p.loop && !calm && matchMedia('(max-width:800px) and (orientation:portrait)').matches;
+function film(p) {
+  const b = $('.film'), w = $('.words'); if (!b) return false; const v = document.createElement('video'); v.setAttribute('muted', ''); Object.assign(v, { src:b.clientWidth / b.clientHeight > .66 ? p.loop : p.loop.replace(/\.mp4$/, '-tall.mp4'), muted:true, loop:true, playsInline:true }); b.append(v);
+  new IntersectionObserver(es => { if (es.at(-1).isIntersecting) v.play().then(() => v.classList.add('on')).catch(() => {}); else v.pause(); }, { root:dlg }).observe(b);
+  new IntersectionObserver((es, o) => { if (es.at(-1).isIntersecting) { o.disconnect(); w.classList.add('come'); appear($('h2', w), how); } }, { root:dlg, rootMargin:'0px 0px -14% 0px' }).observe($('h2', w));
+  return true;
+}
 const caseHTML = (p, f) => p.wordsOnly ? wordsHTML(p, f) : `${pill('Close', 'data-shut', 'quiet shut')}
-  <div class="first cols"><div class="hero" style="--h:${p.h};--ar:${p.ar};--n:${Math.round(NAT[p.id] * 1.05)}px">${shade(p)}<img src="img/still/${p.id}.webp" alt="${p.name}"></div>
+  <div class="first cols">${filmed(p) ? `<div class="box film" role="img" aria-label="${p.name}">${bare(p)}</div>` : `<div class="hero" style="--h:${p.h};--ar:${p.ar};--n:${Math.round(NAT[p.id] * 1.05)}px">${shade(p)}<img src="img/still/${p.id}.webp" alt="${p.name}"></div>`}
     <div class="words"><h2>${whole(p.name)}</h2>${byline(BRANDS[p.by], p.by)}<p>${f.does} ${f.more} ${f.size}.</p><p>${f.use.join(' ')} ${f.care}</p>${pill('Contact', 'data-ask')}</div></div>
   ${inside(p, f)}
   <button type="button" class="all" aria-expanded="false" aria-controls="list">Read more</button>
@@ -18,15 +25,15 @@ const caseHTML = (p, f) => p.wordsOnly ? wordsHTML(p, f) : `${pill('Close', 'dat
   <section class="last"><p>Want it on your shelf?</p>${pill('Contact', 'data-ask')}</section>`;
 function openCase(i, el) {
   const p = PRODUCTS[i], f = FACTS[p.id];
-  const top = contactUp(), was = !calm && still(top) && looks(top); let turn; if (was) name(top, 'corner');
+  const top = contactUp(), was = !calm && still(top) && looks(top); let turn, rolling = false; if (was) name(top, 'corner');
   from = el;
   const t = vt(() => { dlg.innerHTML = caseHTML(p, f); dlg.className = calm ? '' : 'fresh'; dlg.showModal(); dlg.scrollTop = 0; dlg.focus();
     if (was) { const x = $('.shut'); x.classList.add('turns'); name(top, ''); name(x, 'corner'); turn = become(x, was); }
-    if (!p.wordsOnly) { wake($('.inside'), p, f); more(); }
+    if (!p.wordsOnly) { wake($('.inside'), p, f); more(); } rolling = film(p);
     $('[data-shut]').onclick = () => shut(); $$('[data-ask]').forEach(b => b.onclick = contact); });
   t.ready.catch(() => {}).then(() => turn?.());
   t.finished.then(() => name($('.shut'), ''));
-  if (!calm) setTimeout(() => { const h = $('.words h2'); if (h) appear(h, how); }, 450);
+  if (!calm) setTimeout(() => { if (rolling) return; const h = $('.words h2'); if (h) appear(h, how); }, 450);
 }
 function shut() {
   const x = $('.shut'), top = contactUp(), was = !calm && still(x) && still(top) && looks(x); let turn; if (was) name(x, 'corner');

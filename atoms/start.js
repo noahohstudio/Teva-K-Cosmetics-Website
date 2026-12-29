@@ -1,5 +1,5 @@
 const WAYS = {
-  account: { go:'Request an account', ask:[['Business name','business','text','organization'],['Type of business','type',['Spa','Pharmacy','Clinic','Store','Other']],['Your name','name','text','name'],['Email','email','email','email']] },
+  account: { go:'Request an account', ask:[['Business name','business','text','organization'],['Type of business','type',['Clinic','Spa','Pharmacy','Store','Other']],['Your name','name','text','name'],['Email','email','email','email']] },
   contact: { go:'Send', ask:[['Your name','name','text','name'],['Email','email','email','email'],['Your question','question','area']] },
 };
 const MAIL = { url:'https://api.web3forms.com/submit', key:'' };
