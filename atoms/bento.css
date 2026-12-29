@@ -1,6 +1,6 @@
 .bento{row-gap:44px}
 .cols>.tile{grid-column:span 4;align-self:start}.tile{width:100%;display:block;text-align:center;color:var(--ink)}
-.cols>.tile.left{grid-column:2/span 4}.cols>.tile.right{grid-column:8/span 4}
+.cols>.tile.mid1{grid-column:5/span 4}.cols>.tile.left{grid-column:2/span 4}.cols>.tile.right{grid-column:8/span 4}
 .cols>.tile.champ{grid-column:1/-1;margin-bottom:12px}
 .box{position:relative;display:block;aspect-ratio:1;container-type:size;overflow:hidden}
 .cols>.tile.named{padding-block:4vh}.tile.named .ti{margin-top:0}

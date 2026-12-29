@@ -8,7 +8,7 @@ function bento(el, first = CHAMPION) {
   const champ = PRODUCTS.find(p => p.id === first) || PRODUCTS[0];
   const tile = (p, cls) => `<button class="tile ${cls}" data-i="${PRODUCTS.indexOf(p)}" aria-label="${p.name}. ${p.cap}">${p.wordsOnly ? '' : `<span class="box">${bare(p)}</span>`}${under(p.name, p.cap)}</button>`;
   const some = f => rows(PRODUCTS.filter(p => p !== champ && !!p.wordsOnly === f));
-  el.innerHTML = tile(champ, 'champ') + [...some(false), ...some(true)].map(r => { const low = r[0].wordsOnly ? ' named' : r.every(p => p.h < 80) ? ' low' : ''; return r.map((p, i) => tile(p, (r.length === 2 ? ['left', 'right'][i] : '') + low)).join(''); }).join('');
+  el.innerHTML = tile(champ, 'champ') + [...some(false), ...some(true)].map(r => { const low = r[0].wordsOnly ? ' named' : r.every(p => p.h < 80) ? ' low' : ''; return r.map((p, i) => tile(p, (r.length === 2 ? ['left', 'right'][i] : r.length === 1 ? 'mid1' : '') + low)).join(''); }).join('');
   const small = $$('.tile:not(.champ,.named)', el); if (small.length % 2) small.at(-1).classList.add('solo');
   $$('.tile[data-i]', el).forEach(t => loops(t, PRODUCTS[t.dataset.i]));
 }
