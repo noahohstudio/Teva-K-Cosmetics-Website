@@ -2,7 +2,7 @@ const WAYS = {
   account: { go:'Request an account', ask:[['Business name','business','text','organization'],['Type of business','type',['Clinic','Spa','Pharmacy','Store','Other']],['Your name','name','text','name'],['Email','email','email','email']] },
   contact: { go:'Send', ask:[['Your name','name','text','name'],['Email','email','email','email'],['Your question','question','area']] },
 };
-const MAIL = { url:'https://api.web3forms.com/submit', key:'' };
+const MAIL = { url:'https://api.web3forms.com/submit', key:'6312ea85-2d7e-44d6-9ff4-0b16c2de55ae' };
 const start = () => `<div class="start"><span class="crest"><span class="own"></span></span><h2>Share beauty with us.</h2><p>For pharmacies, clinics and stores in Canada.</p>
   <div class="ways">${pill('Set up an account','data-way="account" aria-expanded="false" aria-controls="sheet"')}${pill('Contact','data-way="contact" aria-expanded="false" aria-controls="sheet"','quiet')}</div>
   <div class="sheet" id="sheet"><form></form></div></div>
