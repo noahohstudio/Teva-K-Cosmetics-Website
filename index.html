@@ -4,7 +4,8 @@
 .open h1{font-size:var(--display);max-width:12em}
 .acts{display:flex;gap:6px}
 @keyframes in{to{opacity:1}}
-.intro .lift{transform:translateY(12vh);animation:lift 1500ms var(--ease) 1900ms forwards}
+.open h1{--big:2}@media(max-width:560px){.open h1{--big:1.4}}@media(max-width:350px){.open h1{--big:1.15}}
+.intro .lift{transform:translateY(12vh) scale(var(--big));animation:lift 1900ms cubic-bezier(.6,0,.08,1) 1700ms forwards}
 @keyframes lift{to{transform:none}}
 .intro .late{opacity:0;animation:in 1500ms var(--ease) 3800ms forwards}
 .nav{padding:14px var(--edge)}
@@ -13,7 +14,16 @@
 .nav .name.on{color:inherit;visibility:visible;transition:color 1300ms var(--ease) 350ms,visibility 0s}
 .nav .name::before{content:"";position:absolute;inset:-3px -5px;z-index:-1;pointer-events:none;opacity:0;transition:opacity 800ms var(--ease);-webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px);--soft:linear-gradient(90deg,#0000,#000 9px,#000 calc(100% - 9px),#0000),linear-gradient(#0000,#000 7px,#000 calc(100% - 7px),#0000);-webkit-mask:var(--soft);-webkit-mask-composite:source-in;mask:var(--soft);mask-composite:intersect}
 .nav .name.on::before{opacity:1}
-@media not all and (hover:hover) and (pointer:fine){.nav .name{transition:color 800ms var(--ease),text-shadow 800ms var(--ease),visibility 0s 800ms}.nav .name.on{text-shadow:0 0 2px #fff,0 0 5px #fff,0 0 9px #fff;transition:color 1300ms var(--ease) 350ms,text-shadow 1300ms var(--ease) 350ms,visibility 0s}.nav .name::before{content:none}}
+@media not all and (hover:hover) and (pointer:fine){
+.nav{transition:none}
+.nav .mark,.nav .name,.nav .name.on,.nav .pill{--gone:380ms cubic-bezier(.15,.6,.35,1);--out:520ms cubic-bezier(.15,.6,.35,1);--in:1100ms cubic-bezier(.2,.75,.2,1)}
+.nav .mark{display:grid;visibility:hidden;pointer-events:none;transition:visibility 0s 520ms}.nav .mark.on{visibility:visible;pointer-events:auto;transition:visibility 0s}
+.nav .mark svg{grid-area:1/1;opacity:0;will-change:opacity,transform;transform:rotate(-32deg) translate(calc(var(--x)*.45),calc(var(--y)*.45)) translate(var(--x),var(--y)) scale(.55) translate(calc(var(--x)*-1),calc(var(--y)*-1));transition:opacity var(--gone),transform var(--out)}
+.nav .mark.on svg{opacity:1;transform:rotate(0deg) translate(0%,0%) translate(var(--x),var(--y)) scale(1) translate(calc(var(--x)*-1),calc(var(--y)*-1));transition:opacity 620ms ease-out,transform var(--in)}
+.nav .name{color:inherit;opacity:0;will-change:opacity;text-shadow:0 0 2px #fff,0 0 5px #fff,0 0 9px #fff;transition:opacity var(--gone),visibility 0s 520ms}.nav .name.on{opacity:1;transition:opacity 800ms ease-out 120ms,visibility 0s}.nav .name::before{content:none}
+.nav .pill{opacity:0;transform:scale(.9);transform-origin:100% 50%;will-change:opacity,transform;pointer-events:none;transition:var(--own),opacity var(--gone),transform var(--out),visibility 0s 520ms}.nav .pill.on{opacity:1;transform:none;visibility:visible;pointer-events:auto;transition:var(--own),opacity 620ms ease-out,transform var(--in),visibility 0s}
+}
+@media not all and (hover:hover) and (pointer:fine){@media(prefers-reduced-motion:reduce){.nav .mark svg,.nav .mark.on svg,.nav .pill,.nav .pill.on{transform:none}}}
 .end{--rest:calc(clamp(200px,30vh,300px) + var(--display)*1.08 + 132px);min-height:100vh;min-height:100svh;padding:max(110px,calc(50vh - var(--rest)/2)) var(--edge);overflow-anchor:none}
 </style></head><body>
 <header class="nav"></header>
@@ -27,20 +37,20 @@ $('.acts').innerHTML=pill('Contact','data-contact')+pill('Products','data-produc
 $('.open h1').textContent=STATEMENT;if(intro)appear($('.open h1'),how);
 bento($('.bento'),first);
 $('.end').innerHTML=start();if(!calm)arrive($('.start h2'),how,AFTER());
-const corner=presence($('.nav .pill'),true,{in:pillIn,out:pillEase}),here=$$('.acts .pill').map((b,i)=>presence(b,i===0));
+const corner=mouse?presence($('.nav .pill'),true,{in:pillIn,out:pillEase}):lightly($('.nav .pill')),here=$$('.acts .pill').map((b,i)=>mouse?presence(b,i===0):once(presence(b,i===0)));
 const LANDED=2700;
 let land=null,form=false,opened=!intro;
 const settle=()=>{if(land===null||!opened)return;here.forEach((w,i)=>w(land,i*BEAT));corner(!land&&!form)};
 new IntersectionObserver(e=>{land=e.at(-1).isIntersecting;settle()},{rootMargin:'-64px 0px 0px 0px'}).observe($('.acts'));
 const seen=new Map(),foot=new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.isIntersecting));form=[...seen.values()].some(Boolean);settle()},{rootMargin:'0px 0px -12% 0px'});[$('.ways'),$('.sheet')].forEach(e=>foot.observe(e));
-new IntersectionObserver(e=>{if(!e.at(-1).isIntersecting)shutWay()}).observe($('.sheet'));addEventListener('pageshow',e=>e.persisted&&shutWay());
+new IntersectionObserver(e=>{if(!e.at(-1).isIntersecting)shutWay()}).observe($('.sheet'));new IntersectionObserver(e=>{if(!e.at(-1).isIntersecting)untell()}).observe($('.end'));addEventListener('pageshow',e=>{if(e.persisted){shutWay();untell()}});
 const words=intro?Promise.all([new Promise(r=>setTimeout(r,3000)),document.fonts.ready]):Promise.resolve();words.then(()=>{opened=true;settle()});
 MARK.kind=Q.get('mark')||MARK.kind;MARK.ms=+Q.get('len')||MARK.ms;MARK.wobble=+(Q.get('wob')??MARK.wobble);
-$('.nav .mark').style.visibility='hidden';
+if(mouse)$('.nav .mark').style.visibility='hidden';
 Promise.all([markInto($('.nav .mark'),'Teva K Cosmetics'),markInto($('.own')),words]).then(()=>{
-  const by=$('.nav .name').classList,small=presence($('.nav .mark'),false,{in:(...a)=>{by.add('on');return markMoves.in(...a)},out:(...a)=>{by.remove('on');return markMoves.out(...a)}}),large=presence($('.own'),false,{in:markMoves.in,out:e=>{e.style.visibility='hidden'}});let foot=false;
+  if(!mouse)markLayers($('.nav .mark'));const by=$('.nav .name').classList,small=!mouse?lightly($('.nav .mark'),$('.nav .name')):presence($('.nav .mark'),false,{in:(...a)=>{by.add('on');return markMoves.in(...a)},out:(...a)=>{by.remove('on');return markMoves.out(...a)}}),large=presence($('.own'),false,{in:markMoves.in,out:e=>{e.style.visibility='hidden'}});let foot=false;
   const place=()=>{const c=$('.crest').getBoundingClientRect(),shown=(Math.min(c.bottom,innerHeight)-Math.max(c.top,64))/c.height;if(shown>=.49||c.top<=64)foot=true;else if(c.top>=innerHeight-1)foot=false;large(foot);small(!foot)},io=new IntersectionObserver(place,{threshold:[0,.5],rootMargin:'-64px 0px 0px 0px'});
-  ['.end','.crest','.ways','.sheet'].forEach(q=>io.observe($(q)))}).catch(()=>{$('.nav .mark').style.visibility='';$('.nav .name').classList.add('on');$('.own').innerHTML='<img src="brand/logo.svg" alt="" style="height:100%;width:auto;filter:none">'});
+  ['.end','.crest','.ways','.sheet'].forEach(q=>io.observe($(q)))}).catch(()=>{$('.nav .mark').style.visibility='';$('.nav .mark').classList.add('on');$('.nav .name').classList.add('on');$('.own').innerHTML='<img src="brand/logo.svg" alt="" style="height:100%;width:auto;filter:none">'});
 $('[data-products]').onclick=()=>glide($('.bento').offsetTop-64,1300);
 let moving=false;async function contact(){if(moving)return;moving=true;const m=$('main'),nav=$('.nav'),inside=dlg.open,t=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
   const fade=(e,a,b)=>e.animate([{opacity:a},{opacity:b}],{duration:calm?1:600,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'});

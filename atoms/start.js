@@ -3,7 +3,7 @@ const WAYS = {
   contact: { go:'Send', ask:[['Your name','name','text','name'],['Email','email','email','email'],['Your question','question','area']] },
 };
 const MAIL = { url:'https://api.web3forms.com/submit', key:'6312ea85-2d7e-44d6-9ff4-0b16c2de55ae' };
-const start = () => `<div class="start"><span class="crest"><span class="own"></span></span><h2>Share beauty with us.</h2><p>For pharmacies, clinics and stores in Canada.</p>
+const start = () => `<div class="start"><span class="crest"><span class="own"></span></span><h2>${FIRST.h}</h2><p role="status">${FIRST.p}</p>
   <div class="ways">${pill('Set up an account','data-way="account" aria-expanded="false" aria-controls="sheet"')}${pill('Contact','data-way="contact" aria-expanded="false" aria-controls="sheet"','quiet')}</div>
   <div class="sheet" id="sheet"><form></form></div></div>
   <p class="rights">© ${new Date().getFullYear()} Teva K Cosmetics. All rights reserved.</p>`;
@@ -96,23 +96,53 @@ async function send(form, k) {
   sending = true; go.setAttribute('aria-disabled', true); $('.said:not([inert])', form)?.remove(); reword(go, 'Sending', from());
   const gone = await fetch(MAIL.url, { method:'POST', headers:{ 'content-type':'application/json', accept:'application/json' }, body:JSON.stringify(letter), signal:AbortSignal.timeout(20000) }).then(async r => r.ok && (await r.json()).success === true).catch(() => false);
   sending = false; go.removeAttribute('aria-disabled');
-  if (gone) thank(form, its.email); else { reword(go, WAYS[way].go, from()); say(form, 'That didn’t send. Nothing you typed is lost, so please try again.'); }
+  if (gone) thank(form, k); else { reword(go, WAYS[way].go, from()); say(form, 'That didn’t send. Nothing you typed is lost, so please try again.'); }
 }
-function thank(form, email) {
-  const old = [...form.children], top = form.getBoundingClientRect().top, h0 = form.offsetHeight, was = old.map(e => e.getBoundingClientRect()), p = made('<p class="said thanks" role="status" tabindex="-1"></p>');
-  way = 'sent'; $$('[data-way]').forEach((b, i) => { b.classList.toggle('quiet', i > 0); b.setAttribute('aria-expanded', false); });
-  old.forEach((e, i) => { e.inert = true; e.style.cssText = `position:absolute;left:0;top:${was[i].top - top}px;width:${was[i].width}px;margin:0`; });
-  form.append(p); p.textContent = `Thank you. We’ll write to you at ${email}.`; p.focus({ preventScroll:true });
-  if (calm) old.forEach(e => e.remove());
-  else {
-    glideTo(form, [{ height:h0 + 'px' }, { height:form.offsetHeight + 'px' }]); focus(p, 380);
-    old.forEach((e, i) => e.animate([{ opacity:1, filter:'blur(0)' }, { opacity:0, filter:'blur(2px)' }], { duration:420, delay:i * 40, easing:'ease-out', fill:'forwards' }).finished.then(() => e.remove(), () => e.remove()));
-  }
-  if (form.getBoundingClientRect().bottom < 0 || form.getBoundingClientRect().top > innerHeight) shutWay();
+const FIRST = { h:'Share beauty with us.', p:'For pharmacies, clinics and stores in Canada.' }, THANKS = { h:'Thank you.', p:'We’ll be in touch soon.' };
+const TICK = '<svg class="tick" viewBox="0 0 15 12" width="15" height="12" aria-hidden="true"><path pathLength="1" d="M1.2 6.4 5.3 10.5 13.8 1.4"/></svg>';
+let told = null, folding = false;
+function retell({ h, p }, wait = 0) {
+  const head = $('.start h2'), line = $('.start>p');
+  if (calm || !wait) { head.getAnimations({ subtree:true }).forEach(a => a.constructor === Animation && a.cancel()); head.dataset.text = head.textContent = h; line.textContent = p; return; }
+  const low = head.offsetHeight; head.style.minHeight = low + 'px';
+  const off = head.animate([{ opacity:1, filter:'blur(0)' }, { opacity:0, filter:HAZE }], { duration:520, delay:wait, easing:'ease-in-out', fill:'forwards' });
+  line.animate([{ opacity:1, filter:'blur(0)' }, { opacity:0, filter:HAZE }], { duration:520, delay:wait, easing:'ease-in-out', fill:'forwards' }).finished.then(x => { line.textContent = p; focus(line, 750); x.cancel(); }, () => {});
+  off.finished.then(() => { head.dataset.text = head.textContent = h; appear(head, 'settle'); off.cancel(); }, () => {});
+}
+function merge(one, two) {
+  const A = one.getBoundingClientRect(), B = two.getBoundingClientRect(); one.classList.remove('quiet'); one.classList.add('sent'); one.setAttribute('aria-disabled', true); $('.tick', two)?.remove();
+  const box = $('.ways').getBoundingClientRect(); $('.ways').style.minHeight = box.height + 'px'; two.inert = true; two.style.cssText = `position:absolute;left:${B.left - box.left}px;top:${B.top - box.top}px;z-index:0`; one.style.zIndex = 1;
+  if (calm) { $('.t', one).textContent = 'Submitted'; two.style.visibility = 'hidden'; return; }
+  reword(one, 'Submitted', A.width); const C = one.getBoundingClientRect(), mid = r => r.left + r.width / 2, x = mid({ left:box.left, width:box.width });
+  glideTo(one, [{ transform:`translate(${mid(A) - x}px,${A.top - C.top}px)` }, { transform:'none' }]);
+  $('.t', two).animate([{ opacity:1 }, { opacity:0 }], { duration:420, easing:'ease-out', fill:'forwards' });
+  two.animate([{ transform:'none' }, { transform:`translate(${x - mid(B)}px,${C.top - B.top}px)` }], { duration:1100, easing:SOFT, fill:'forwards' }).finished.then(() => { two.style.visibility = 'hidden'; }, () => {});
+}
+function ticked(b) {
+  b.classList.add('quiet', 'done'); b.setAttribute('aria-disabled', true); b.insertAdjacentHTML('beforeend', TICK);
+  if (!calm) $('.tick path', b).animate([{ strokeDashoffset:1 }, { strokeDashoffset:0 }], { duration:620, delay:900, easing:SOFT, fill:'backwards' });
+}
+async function thank(form, k) {
+  const sheet = $('.sheet'), end = $('.end'), r = end.getBoundingClientRect(), [one, two] = $$('[data-way]'), here = !calm && r.top < innerHeight && r.bottom > 0, close = () => { sheet.classList.remove('shown'); $$('[data-way]').forEach(b => b.setAttribute('aria-expanded', false)); };
+  told = k; way = null; const after = () => { one.classList.remove('quiet'); two.classList.add('quiet'); k === 'account' ? merge(one, two) : ticked(two); };
+  if (!here) { close(); form.replaceChildren(); retell(THANKS); after(); return; }
+  folding = true; const old = [...form.children].filter(e => !e.inert).reverse(); form.inert = true;
+  old.forEach((e, i) => { const wait = i * 70, line = $('input:not([type=hidden]),textarea,.box-in', e);
+    if (e.matches('.pill')) return pillOut(e, false).catch(() => {});
+    if (line) line.animate([{ '--d':'100%' }, { '--d':'0%' }], { duration:560, delay:wait, easing:SOFT, fill:'forwards' });
+    e.animate([{ opacity:1, filter:'blur(0)' }, { opacity:0, filter:HAZE }], { duration:480, delay:wait, easing:'ease-in-out', fill:'forwards' }); });
+  setTimeout(() => { close(); glide(scrollY + end.getBoundingClientRect().top, 1100); }, 260 + old.length * 40);
+  retell(THANKS, 420); setTimeout(after, 560);
+  setTimeout(() => { form.replaceChildren(); form.inert = false; folding = false; const h = $('.start h2'); h.tabIndex = -1; h.focus({ preventScroll:true }); }, 1700);
+}
+function untell(now = true) {
+  if (told === null) return; const [one, two] = $$('[data-way]'), was = told; told = null; retell(FIRST, now ? 0 : 1); $('.start h2').style.minHeight = '';
+  if (was === 'account' || now) [one, two].forEach((b, i) => { b.getAnimations({ subtree:true }).forEach(a => a.constructor === Animation && a.cancel()); b.classList.remove('sent', 'done'); b.classList.toggle('quiet', i > 0); b.removeAttribute('aria-disabled'); b.inert = false; b.style.cssText = ''; $('.tick', b)?.remove(); });
+  if (was === 'account') { $('.t', one).textContent = 'Set up an account'; $('.ways').style.minHeight = ''; }
 }
 function openWay(k) {
   const sheet = $('.sheet'), form = $('form', sheet), w = WAYS[k], first = () => $('.q:not([inert]) :is(input,textarea,.pick)', form).focus({ preventScroll:true });
-  if (sending) return; if (way === k) return first();
+  if (sending || folding || $(`[data-way=${k}]`).matches('.sent,.done')) return; if (way === k) return first(); untell(false);
   const opening = way === null, top = form.getBoundingClientRect().top, h0 = form.offsetHeight, old = [...form.children].filter(e => !e.inert), was = new Map(old.map(e => [e, e.getBoundingClientRect()]));
   way = k; $$('[data-way]').forEach(b => { const on = b.dataset.way === k; b.classList.toggle('quiet', !on); b.setAttribute('aria-expanded', on); });
   old.forEach(e => e.getAnimations().forEach(a => a.id === OLD && a.cancel()));

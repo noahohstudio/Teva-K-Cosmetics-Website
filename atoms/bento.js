@@ -1,5 +1,5 @@
 const CHAMPION = 'longevity';
-const shade = (p, at = 'img/still/') => `<span class="cast"><i style="-webkit-mask-image:url(${at}${p.id}.webp),linear-gradient(#0000 22%,#0006 62%,#000);mask-image:url(${at}${p.id}.webp),linear-gradient(#0000 22%,#0006 62%,#000)"></i></span><span class="touch" style="left:${p.base[0] * 100}%;right:${(1 - p.base[1]) * 100}%"></span>`;
+const shade = (p, at = 'img/still/') => p.floor ? `<img class="floor" src="${at}${p.id}-floor.webp" alt="" style="left:${-p.floor[0] / p.floor[2] * 100}%;top:${-p.floor[1] / p.floor[3] * 100}%;width:${100 / p.floor[2]}%;height:${100 / p.floor[3]}%">` : `<span class="cast"><i style="-webkit-mask-image:url(${at}${p.id}.webp),linear-gradient(#0000 22%,#0006 62%,#000);mask-image:url(${at}${p.id}.webp),linear-gradient(#0000 22%,#0006 62%,#000)"></i></span><span class="touch" style="left:${p.base[0] * 100}%;right:${(1 - p.base[1]) * 100}%"></span>`;
 const bare = (p, at = 'img/still/') => `<span class="stand" style="--h:${p.h};--ar:${p.ar}">${shade(p, at)}<img src="${at}${p.id}.webp" alt=""></span>`;
 const whole = s => s.replace(/-/g, '\u2011');
 const under = (title, cap) => `<span class="ti">${whole(title)}</span><span class="cap">${cap}</span>`;

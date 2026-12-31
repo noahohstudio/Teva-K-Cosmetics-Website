@@ -41,6 +41,12 @@ const markAt = {
     svg.pebbles.forEach((b, j) => { const t = Math.min(1, Math.max(0, (u - (2 - j) * .05) / .9)); b.el.setAttribute('fill-opacity', 1 - soft((t - .1) / .85));
       markDraw(b, j, kind, 1 - e(t) * (1 - MARK_LEAST), 1 - e(u) * .45, wobble * .06 * Math.sin(Math.PI * t), 4 * t); }); },
 };
+function markLayers(holder) {
+  const svg = holder.querySelector('svg'), { x, y, width, height } = svg.viewBox.baseVal;
+  holder.replaceChildren(...svg.pebbles.map((b, j) => { const one = svg.cloneNode(false), p = b.el.cloneNode(false); one.append(p); if (j) { one.removeAttribute('role'); one.removeAttribute('aria-label'); one.setAttribute('aria-hidden', 'true'); }
+    one.style.setProperty('--x', ((b.mid.c[0] - MARK_HEART[0]) / width * 100).toFixed(2) + '%'); one.style.setProperty('--y', ((b.mid.c[1] - MARK_HEART[1]) / height * 100).toFixed(2) + '%');
+    one.style.transformOrigin = `${((MARK_HEART[0] - x) / width * 100).toFixed(2)}% ${((MARK_HEART[1] - y) / height * 100).toFixed(2)}%`; return one; }));
+}
 const markRest = svg => { svg.style.filter = ''; svg.pebbles.forEach(b => { b.el.setAttribute('d', b.d); b.el.removeAttribute('fill-opacity'); }); };
 const markPlay = (ms, draw) => new Promise(done => { let t0; requestAnimationFrame(function f(t) { t0 ??= t; const u = (t - t0) / ms; if (u >= 1) return done(); draw(u); requestAnimationFrame(f); }); });
 const markMoves = {

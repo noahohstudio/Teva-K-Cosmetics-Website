@@ -26,7 +26,9 @@ function presence(b, right, moves = { in:pillIn, out:pillOut }, here = false) {
   let ask = here, turn = Promise.resolve(); if (!here) b.style.visibility = 'hidden';
   return (on, wait = 0) => { ask = on; turn = turn.then(() => { if (ask === here) return; here = ask; if (!here) return moves.out(b, right); b.style.visibility = 'visible'; return moves.in(b, right, wait); }).catch(() => {}); };
 }
-const still = b => !!b && getComputedStyle(b).visibility === 'visible' && !b.getAnimations().some(a => a.constructor === Animation);
+const lightly = (...es) => { let soon = 0, want = false; const be = on => es.forEach(e => e.classList.toggle('on', on)); return on => { if (on === want) return; want = on; clearTimeout(soon); on ? soon = setTimeout(be, 120, true) : be(false); }; };
+const once = go => { let done = false; return (on, wait) => { if (on && !done) { done = true; go(true, wait); } }; };
+const still = b => !!b && getComputedStyle(b).visibility === 'visible' && getComputedStyle(b).opacity === '1' && !b.getAnimations().some(a => a.constructor === Animation);
 const looks = b => ({ text:$('.t', b).textContent, quiet:b.classList.contains('quiet'), wide:b.getBoundingClientRect().width, lit:getComputedStyle(b).getPropertyValue('--g') });
 function become(b, was) {
   const own = looks(b); b.style.transition = 'none'; b.classList.toggle('quiet', was.quiet); $('.t', b).textContent = was.text; b.style.width = was.wide + 'px'; b.style.setProperty('--g', was.lit);

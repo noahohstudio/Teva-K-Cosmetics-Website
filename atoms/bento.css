@@ -18,6 +18,7 @@
 .stand{--b:calc(var(--h)*.01cqh)}.champ .stand{--b:.94cqh}
 .stand,.hero{--len:.5;--rise:.075}
 .cast,.touch{position:absolute;pointer-events:none}
+.stand .floor,.hero .floor{position:absolute;inset:auto;max-width:none;object-fit:fill;pointer-events:none}
 .cast{inset:0;filter:blur(calc(var(--b)*.75));opacity:.2}
 .cast i{position:absolute;inset:0;background:#000;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-composite:source-in;mask-composite:intersect;transform-origin:50% 100%;transform:matrix(1,0,calc(var(--len)*-1),var(--rise),0,0)}
 .touch{bottom:calc(var(--b)*-.35);height:calc(var(--b)*1);background:radial-gradient(closest-side,#000,#0000);opacity:.42;filter:blur(calc(var(--b)*.18));transform:translateX(2%)}
