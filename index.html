@@ -1,13 +1,13 @@
-<!doctype html><html lang="en" data-color="pack"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teva K Cosmetics</title><meta name="description" content="Korean skincare for pharmacies, clinics and stores in Canada."><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="brand/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><script>if(!document.hidden){document.documentElement.classList.add("intro");setTimeout(()=>document.documentElement.classList.remove("intro"),5400)}</script><link rel="stylesheet" href="atoms/type.css"><link rel="stylesheet" href="atoms/color.css"><link rel="stylesheet" href="atoms/base.css"><link rel="stylesheet" href="atoms/grid.css"><link rel="stylesheet" href="atoms/pill.css"><link rel="stylesheet" href="atoms/bento.css"><link rel="stylesheet" href="atoms/start.css"><link rel="stylesheet" href="atoms/case.css"><link rel="stylesheet" href="atoms/inside.css">
+<!doctype html><html lang="en" data-color="pack"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teva K Cosmetics</title><meta name="description" content="Korean skincare for pharmacies, clinics and stores in Canada."><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="brand/logo.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><script>if(!document.hidden){document.documentElement.classList.add("intro");setTimeout(()=>document.documentElement.classList.remove("intro"),4400)}</script><link rel="stylesheet" href="atoms/type.css"><link rel="stylesheet" href="atoms/color.css"><link rel="stylesheet" href="atoms/base.css"><link rel="stylesheet" href="atoms/grid.css"><link rel="stylesheet" href="atoms/pill.css"><link rel="stylesheet" href="atoms/bento.css"><link rel="stylesheet" href="atoms/start.css"><link rel="stylesheet" href="atoms/case.css"><link rel="stylesheet" href="atoms/inside.css">
 <style>
 .open{min-height:74vh;align-content:center;justify-items:center;row-gap:34px;padding-block:120px 64px;text-align:center}
 .open h1{font-size:var(--display);max-width:12em}
 .acts{display:flex;gap:6px}
 @keyframes in{to{opacity:1}}
-.open h1{--big:2}@media(max-width:560px){.open h1{--big:1.4}}@media(max-width:350px){.open h1{--big:1.15}}
-.intro .lift{transform:translateY(12vh) scale(var(--big));animation:lift 1900ms cubic-bezier(.6,0,.08,1) 1700ms forwards}
+.open h1{--big:1.25}@media(max-width:560px){.open h1{--big:1.14}}@media(max-width:350px){.open h1{--big:1.08}}
+.intro .lift{transform:translateY(5vh) scale(var(--big));animation:lift 1100ms cubic-bezier(.6,0,.08,1) 1500ms forwards}
 @keyframes lift{to{transform:none}}
-.intro .late{opacity:0;animation:in 1500ms var(--ease) 3800ms forwards}
+.intro .late{opacity:0;animation:in 1500ms var(--ease) 2800ms forwards}
 .nav{padding:14px var(--edge)}
 .nav .mark{position:relative;z-index:1}
 .nav .name{position:relative;isolation:isolate;margin:0 auto 0 12px;white-space:nowrap;line-height:20px;color:transparent;visibility:hidden;transition:color 800ms var(--ease),visibility 0s 800ms}
@@ -44,7 +44,7 @@ const settle=()=>{if(land===null||!opened)return;here.forEach((w,i)=>w(land,i*BE
 new IntersectionObserver(e=>{land=e.at(-1).isIntersecting;settle()},{rootMargin:'-64px 0px 0px 0px'}).observe($('.acts'));
 const seen=new Map(),foot=new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.isIntersecting));form=[...seen.values()].some(Boolean);settle()},{rootMargin:'0px 0px -12% 0px'});[$('.ways'),$('.sheet')].forEach(e=>foot.observe(e));
 new IntersectionObserver(e=>{if(!e.at(-1).isIntersecting)shutWay()}).observe($('.sheet'));new IntersectionObserver(e=>{if(!e.at(-1).isIntersecting)untell()}).observe($('.end'));addEventListener('pageshow',e=>{if(e.persisted){shutWay();untell()}});
-const words=intro?Promise.all([new Promise(r=>setTimeout(r,3000)),document.fonts.ready]):Promise.resolve();words.then(()=>{opened=true;settle()});
+const words=intro?Promise.all([new Promise(r=>setTimeout(r,2250)),document.fonts.ready]):Promise.resolve();words.then(()=>{opened=true;settle()});
 MARK.kind=Q.get('mark')||MARK.kind;MARK.ms=+Q.get('len')||MARK.ms;MARK.wobble=+(Q.get('wob')??MARK.wobble);
 if(mouse)$('.nav .mark').style.visibility='hidden';
 Promise.all([markInto($('.nav .mark'),'Teva K Cosmetics'),markInto($('.own')),words]).then(()=>{
